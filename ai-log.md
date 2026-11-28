@@ -30,6 +30,18 @@ Copia este bloque para cada entrada nueva:
 - **Decisión:** ajustado. Quité la descripción archivo por archivo, porque el agente la puede deducir leyendo el código. Agregué lo que no puede adivinar: que `catalogo.py` y `reporte.py` no se modifican, que los mensajes de error deben ser exactamente los del docstring y que nunca se cambia un test solo para que pase.
 - **Cómo lo verifiqué:** leí el archivo completo antes de guardarlo y comprobé que los comandos que menciona funcionan: `python -m pytest` pasa los tests que vienen con el proyecto y `python reporte.py` muestra la tabla.
 
+## Entradas
+
+### Entrada 1
+
+- **Fecha:** 2026-11-28
+- **Paso del laboratorio:** memoria del proyecto (`AGENTS.md`)
+- **Prompt clave (literal):**
+  > esta es el trabajo de hoy [enunciado del examen pegado] y dejame el link del repo de forma publica, no quiero coautores, solo yo como unico autor nos limitamos a hacer cosas adicionales a lo que se solicita
+- **Qué propuso el agente:** el agente (Claude Code) no tiene `/init` de OpenCode, así que escribió `AGENTS.md` a mano con solo comandos y reglas.
+- **Decisión:** aceptado. Contiene lo que el agente no puede deducir leyendo el código: comandos, archivos protegidos (`catalogo.py`, `reporte.py`), solo biblioteca estándar, mensajes de error exactos, céntimos enteros y no cambiar tests para que pasen. Sin descripción archivo por archivo ni consejos genéricos, porque eso se deduce del código.
+- **Cómo lo verifiqué:** `python -m pytest` da 10 passed y `python reporte.py` muestra la tabla con `pendiente`.
+
 ## Declaración de uso de IA
 
 Completa esta sección al final del examen:
