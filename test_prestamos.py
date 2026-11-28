@@ -104,6 +104,14 @@ def test_dias_de_atraso_devuelto_una_semana_antes_es_0():
     assert dias_de_atraso(date(2026, 11, 10), date(2026, 11, 3)) == 0
 
 
+def test_dias_de_atraso_devuelto_el_dia_limite_es_0():
+    assert dias_de_atraso(date(2026, 11, 10), date(2026, 11, 10)) == 0
+
+
+def test_dias_de_atraso_devuelto_un_dia_despues_es_1():
+    assert dias_de_atraso(date(2026, 11, 10), date(2026, 11, 11)) == 1
+
+
 def test_devolver_guarda_la_fecha_y_devuelve_el_prestamo():
     prestamos = [prestamo(1, "L1", "Ana Quispe"), prestamo(7, "L7", "Carlos Huamán")]
     devuelto = devolver(prestamos, 7, HOY)
